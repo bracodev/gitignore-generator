@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de .gitignore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="badge">Toptal API Wrapper</div>
+      <h1>Generador de <span>.gitignore</span></h1>
+      <p class="subtitle">Crea archivos de exclusión limpios para tus proyectos en segundos combinando sistemas operativos, IDEs y frameworks.</p>
+    </header>
+
+    <section class="card controls-section" aria-label="Selector de plantillas">
+      <div class="search-wrapper">
+        <label for="template-search-input" class="input-label">Buscar tecnologías</label>
+        <div class="autocomplete-container">
+          <input
+            type="text"
+            id="template-search-input"
+            class="search-input"
+            placeholder="Ej. windows, nodejs, laravel, vscode, macos..."
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="suggestions-list"
+          >
+          <ul id="suggestions-list" class="suggestions-list hidden" role="listbox"></ul>
+        </div>
+      </div>
+
+      <div class="chips-header">
+        <span class="input-label">Seleccionados (<span id="selected-count">0</span>)</span>
+        <button type="button" id="clear-all-button" class="btn-text hidden">Limpiar todo</button>
+      </div>
+      <div id="selected-chips-container" class="chips-container" aria-live="polite">
+        <span class="empty-chips-hint">Aún no has seleccionado ninguna plantilla.</span>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" id="generate-button" class="btn btn-primary">
+          <span class="spinner hidden" id="generate-spinner" aria-hidden="true"></span>
+          <span id="generate-button-text">Generar .gitignore</span>
+        </button>
+      </div>
+
+      <div id="status-banner" class="status-banner hidden" role="alert"></div>
+    </section>
+
+    <section id="output-section" class="card output-section hidden" aria-label="Resultado generado">
+      <div class="output-header">
+        <div class="output-title-group">
+          <h2>Vista previa</h2>
+          <span class="file-tag">.gitignore</span>
+        </div>
+        <div class="output-actions">
+          <button type="button" id="copy-button" class="btn btn-secondary">Copiar al portapapeles</button>
+          <button type="button" id="download-button" class="btn btn-accent">Descargar .gitignore</button>
+        </div>
+      </div>
+      <div class="code-container">
+        <pre><code id="gitignore-output"></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
