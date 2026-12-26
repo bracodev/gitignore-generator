@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Abuse & Code of Conduct Reports
+    url: mailto:dev@braco.dev
+    about: Report abuse, harassment, or Code of Conduct violations privately.
+  - name: npm Package (@bdev-npm/gitignore-gen)
+    url: https://www.npmjs.com/package/@bdev-npm/gitignore-gen
+    about: View the published CLI package on npm.

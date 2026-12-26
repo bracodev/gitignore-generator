@@ -1,0 +1,32 @@
+name: New language translation (i18n)
+description: Add or update a locale JSON file in src/locales/
+title: "i18n: "
+labels: ["enhancement", "good first issue", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Translations are loaded automatically from `src/locales/*.json`.
+        Duplicate `src/locales/en.json` as `src/locales/<code>.json`, update `meta`, and translate `messages`.
+  - type: input
+    id: language_name
+    attributes:
+      label: Language name (Native & English)
+      placeholder: "e.g. Português / Portuguese"
+    validations:
+      required: true
+  - type: input
+    id: locale_code
+    attributes:
+      label: ISO locale code
+      placeholder: "e.g. pt, fr, de, it"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Translation checklist
+      options:
+        - label: Included `meta` header (`code`, `abbr`, `name`, `englishName`, `flag`)
+        - label: Translated all keys inside `messages`
+        - label: Verified with `pnpm build`

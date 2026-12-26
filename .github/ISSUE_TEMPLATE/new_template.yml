@@ -1,0 +1,40 @@
+name: New stack / template request
+description: Propose adding a language, framework, editor, or OS to public/data.json
+title: "catalog: "
+labels: ["enhancement", "good first issue", "help wanted"]
+body:
+  - type: input
+    id: template_name
+    attributes:
+      label: Technology name
+      placeholder: "e.g. Astro, Bun, Cursor, NixOS"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Operating System
+        - Editor / IDE
+        - Language
+        - Framework / Tool
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Proposed .gitignore rules
+      render: gitignore
+      placeholder: |
+        dist/
+        .cache/
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Checked for duplicate entries in `public/data.json`
+        - label: Rules avoid hiding required source or config files

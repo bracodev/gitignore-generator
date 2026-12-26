@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a bug in the web UI or Node.js CLI
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve **@bdev-npm/gitignore-gen**!
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Web UI
+        - CLI (gitignore-gen)
+        - Translations (i18n)
+        - Template catalog (public/data.json)
+        - Build / CI
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: Clear explanation of what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `gitignore-gen generate node laravel`
+        2. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g. Node 24, pnpm 10, Kubuntu 26.04 / Chrome"

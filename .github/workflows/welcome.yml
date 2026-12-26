@@ -1,0 +1,27 @@
+name: Welcome Contributors
+
+on:
+  issues:
+    types:
+      - opened
+  pull_request_target:
+    types:
+      - opened
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            Thanks for opening your first issue in **@bdev-npm/gitignore-gen**!
+            We will review it as soon as possible.
+          pr-message: |
+            Thanks for your first pull request to **@bdev-npm/gitignore-gen**!
+            Please make sure `pnpm build` passes before review.

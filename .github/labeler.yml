@@ -1,0 +1,30 @@
+i18n:
+  - changed-files:
+      - any-glob-to-any-file: "src/locales/*.json"
+
+catalog:
+  - changed-files:
+      - any-glob-to-any-file: "public/data.json"
+
+cli:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "src/scripts/cli.ts"
+          - "src/scripts/gitignore.compiler.ts"
+
+web-ui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "index.html"
+          - "src/styles/**"
+          - "src/scripts/dom.view.ts"
+          - "src/scripts/main.ts"
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.md"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ".github/**"
