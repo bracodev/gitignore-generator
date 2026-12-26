@@ -44,8 +44,9 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && pnpm build:cli",
-    "build:cli": "tsup src/scripts/cli.ts src/scripts/gitignore.compiler.ts src/scripts/types.ts --format esm --dts --outDir dist --clean=false",
+    "build": "pnpm build:web && pnpm build:cli",
+    "build:web": "tsc --noEmit && vite build",
+    "build:cli": "tsup src/scripts/cli.ts src/scripts/gitignore.compiler.ts src/scripts/types.ts --format esm --dts --outDir dist --clean",
     "preview": "vite preview",
     "prepublishOnly": "pnpm build:cli"
   },
