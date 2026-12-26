@@ -1,7 +1,7 @@
 {
   "name": "@bdev-npm/gitignore-gen",
   "private": false,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "TypeScript and Vite .gitignore generator with web UI and CLI.",
   "type": "module",
   "license": "MIT",
