@@ -26,7 +26,7 @@ Ejemplos de comportamientos inaceptables:
 
 ## Aplicación
 
-Las conductas abusivas, de acoso o inaceptables pueden reportarse al mantenedor del proyecto en **hi@braco.dev**. Todas las denuncias serán revisadas e investigadas de manera oportuna y justa.
+Las conductas abusivas, de acoso o inaceptables pueden reportarse al mantenedor del proyecto en **dev@braco.dev**. Todas las denuncias serán revisadas e investigadas de manera oportuna y justa.
 
 ## Atribución
 

@@ -1,6 +1,6 @@
 # Contributing to `.gitignore` Generator
 
-Thank you for considering contributing to **`.gitignore` Generator**!
+Thank you for considering contributing to **`.gitignore` Generator** (`@bdev-npm/gitignore-gen`)!
 
 ## How to Contribute
 
@@ -13,7 +13,7 @@ Thank you for considering contributing to **`.gitignore` Generator**!
    ```bash
    pnpm install
    ```
-4. Make your changes following the modular structure in `src/` and/or update templates in `public/data.json`.
+4. Make your changes following the modular structure in `src/` and/or update templates in `public/data.json` or translations in `src/locales/`.
 5. Verify that TypeScript checks and the production build pass:
    ```bash
    pnpm build
@@ -30,3 +30,4 @@ Thank you for considering contributing to **`.gitignore` Generator**!
 - Keep `public/data.json` valid JSON with clean, deduplicated rules per technology.
 - Ensure `pnpm build` completes with zero TypeScript errors.
 - Follow our [Code of Conduct](./CODE_OF_CONDUCT.md).
+- For abuse reports or related matters, email **dev@braco.dev**.
