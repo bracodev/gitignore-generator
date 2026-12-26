@@ -19,6 +19,7 @@
     "node": [
       "# Dependencies",
       "node_modules/",
+      "pnpm-workspace.yaml",
       "jspm_packages/",
       "bower_components/",
       "web_modules/",
