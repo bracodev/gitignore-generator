@@ -24,6 +24,7 @@
     "gitignore-generator",
     "open-source",
     "tailwindcss",
+    "tailwindcss",
     "typescript",
     "vite"
   ],
@@ -46,9 +47,12 @@
     "build": "tsc --noEmit && vite build && pnpm build:cli",
     "build:cli": "tsup src/scripts/cli.ts src/scripts/gitignore.compiler.ts src/scripts/types.ts --format esm --dts --outDir dist --clean=false",
     "preview": "vite preview",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "pnpm build:cli"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "tailwindcss": "^4.1.0",
     "@tailwindcss/vite": "^4.1.0",
     "@types/node": "^22.0.0",
     "tailwindcss": "^4.1.0",

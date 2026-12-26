@@ -2,7 +2,9 @@
 
 Generador modular de archivos `.gitignore` desarrollado con **TypeScript**, **Vite** y **Tailwind CSS v4**, con **interfaz web multiidioma (i18n)** y **CLI para Node.js**.
 
-[English](./README.md) · [Issues](https://github.com/bracodev/gitignore-generator/issues) · [Reportar un error](https://github.com/bracodev/gitignore-generator/issues/new)
+[English](./README.md) · [Contribuir](./CONTRIBUTING.es.md) · [Código de conducta](./CODE_OF_CONDUCT.es.md) · [Licencia](./LICENSE) · [Aviso](./NOTICE)
+
+[npm](https://www.npmjs.com/package/@bdev-npm/gitignore-gen) · [![npm version](https://img.shields.io/npm/v/@bdev-npm/gitignore-gen)](https://www.npmjs.com/package/@bdev-npm/gitignore-gen) · [Issues](https://github.com/bracodev/gitignore-generator/issues)
 
 ---
 

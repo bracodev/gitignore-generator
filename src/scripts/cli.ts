@@ -21,6 +21,13 @@ interface ParsedCliArguments {
   showHelp: boolean;
 }
 
+
+const REPOSITORY_URL = "https://github.com/bracodev/gitignore-generator";
+
+function printMoreInfoFooter(): void {
+  console.log(`\nFor more information: ${REPOSITORY_URL}`);
+}
+
 const DEFAULT_OUTPUT_FILE = ".gitignore";
 
 const HELP_MESSAGE = [
@@ -347,6 +354,7 @@ function runCli(): void {
 
   if (parsed.showHelp || !parsed.command) {
     console.log(HELP_MESSAGE);
+    printMoreInfoFooter();
     return;
   }
 
@@ -385,6 +393,7 @@ function runCli(): void {
 
   if (parsed.command === "generate") {
     console.log(formattedContent);
+
     if (parsed.includeStats) {
       const summaryOutput = formatSummaryReport(
         compiledResult,
@@ -392,6 +401,7 @@ function runCli(): void {
       );
       console.error(summaryOutput);
     }
+    printMoreInfoFooter();
     return;
   }
 
@@ -411,6 +421,7 @@ function runCli(): void {
 
   console.log(`✅ File generated: ${writtenPath}`);
   console.log(summaryOutput);
+  printMoreInfoFooter();
 }
 
 try {

@@ -5,7 +5,7 @@ export default defineConfig({
   base: "./",
   plugins: [tailwindcss()],
   build: {
-    outDir: "dist",
-    emptyOutDir: true
-  }
+    outDir: "web",
+    emptyOutDir: true,
+  },
 });

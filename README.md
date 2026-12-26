@@ -2,7 +2,27 @@
 
 The compiled CLI (`dist/cli.js`) is exposed as `gitignore-gen`. It resolves bare technology names directly (no category prefixes like `frameworks.` or `editor.` required) and outputs rules grouped into commented blocks per stack, tool, or framework.
 
-### Running the CLI
+[Español](./README.es.md) · [Contributing](./CONTRIBUTING.md) · [Code of Conduct](./CODE_OF_CONDUCT.md) · [License](./LICENSE) · [Notice](./NOTICE)
+
+
+[npm](https://www.npmjs.com/package/@bdev-npm/gitignore-gen) · [![npm version](https://img.shields.io/npm/v/@bdev-npm/gitignore-gen)](https://www.npmjs.com/package/@bdev-npm/gitignore-gen) · [Issues](https://github.com/bracodev/gitignore-generator/issues)
+
+---
+
+## ✨ Features
+
+- 🧩 **Short Template Names**: Use direct tool, language, or framework names (e.g., `node,vscode,laravel`) without category prefixes.
+- 💬 **Commented Output Blocks**: Groups shared rules under `# Shared rules` and keeps each stack, tool, or framework under its own commented header.
+- 📊 **Readable Summary Reports**: Displays included technologies, rule counts per technology, and shared rule totals with `--stats` (no raw JSON dumps).
+- 🔌 **Pipe-Friendly CLI**: Sends progress indicators and `--stats` reports to `stderr` when streaming `.gitignore` output to `stdout`.
+- 🌐 **Web Interface**: Built with TypeScript and Vite in dark mode (`#09090b`, `#18181b`, `#22d3ee`, `#a855f7`).
+- 📦 **Zero-Conflict Deduplication**: Automatically detects and groups duplicate patterns shared across selected templates.
+
+---
+
+## 📦 Installation
+
+### Using `pnpm` (recommended)
 
 ```bash
 # After installing globally or linking locally
