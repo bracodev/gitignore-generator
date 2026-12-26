@@ -11,18 +11,18 @@ Modular `.gitignore` generator built with **TypeScript**, **Vite**, and **Tailwi
 ## ✨ Features
 
 * **Short Template Names**: Use direct tool, language, or framework names (e.g., `node laravel vscode`) without category prefixes.
-* **Commented Output Blocks**: Groups shared rules under `# Shared rules` and keeps each stack, tool, or framework under its own commented header.
-* **Readable Summary Reports**: Displays included technologies, rule counts per technology, and shared rule totals with `--stats` (no raw JSON dumps).
+* **Commented Blocks**: Groups shared rules and keeps each stack, tool, or framework under its own commented header.
+* **Readable Summary**: Displays included technologies, rule counts per technology, and shared rules with `--stats`.
 * **Pipe-Friendly CLI**: Sends progress indicators and `--stats` reports to `stderr` when streaming `.gitignore` output to `stdout`.
-* **Multi-Language Web UI (i18n)**: Loads translations automatically from standalone JSON locale files in `src/locales/*.json`.
-* **Zero-Conflict Deduplication**: Automatically detects and groups duplicate patterns shared across selected templates.
-* **Copy & Download**: Export generated `.gitignore` files directly from the browser.
+* **Multi-Language Web UI (i18n)**: Automatically loads JSON translation files from `src/locales/*.json`.
+* **Conflict-Free Deduplication**: Detects and groups duplicate patterns across selected templates.
+* **Copy & Download**: Export the `.gitignore` file directly from the browser.
 
 ---
 
 ## 🌐 Multi-Language Support (i18n)
 
-The web interface discovers and loads translations automatically from `src/locales/*.json` via Vite's `import.meta.glob` and persists the user's preference in `localStorage`.
+The web interface automatically discovers and loads translations from `src/locales/*.json` using Vite's `import.meta.glob`, saving the user's preference in `localStorage`.
 
 ### Available Languages
 
@@ -31,7 +31,7 @@ The web interface discovers and loads translations automatically from `src/local
 
 ### Adding a New Language
 
-1. Duplicate `src/locales/en.json` as `src/locales/<code>.json` (e.g. `pt.json`, `fr.json`).
+1. Duplicate `src/locales/en.json` as `src/locales/<code>.json` (for example, `pt.json` or `fr.json`).
 2. Update the `meta` header and translate all keys inside `messages`:
 
 ```json
@@ -50,9 +50,9 @@ The web interface discovers and loads translations automatically from `src/local
 }
 ```
 
-3. Run `pnpm build` — the new language appears automatically in the header selector.
+3. Run `pnpm build`: the new language will automatically appear in the header selector without modifying any code.
 
-> Missing keys automatically fall back to the default locale.
+> If a key is missing in a translation file, it automatically falls back to the default locale.
 
 ---
 
@@ -78,57 +78,57 @@ Open `http://localhost:5173/` in your browser.
 pnpm build
 ```
 
-This runs TypeScript type-checking (`tsc --noEmit`), compiles the web app separately for deployment, and bundles the CLI (`dist/cli.js`).
+Runs type-checking (`tsc --noEmit`), compiles the web app separately for deployment, and builds the CLI (`dist/cli.js`).
 
 ---
 
 ## 💻 CLI Usage
 
-The compiled CLI (`dist/cli.js`) is exposed as `gitignore-gen`. It resolves bare technology names directly (no category prefixes required) and outputs rules grouped into commented blocks per stack, tool, or framework.
+The compiled CLI (`dist/cli.js`) is exposed as `gitignore-gen`. It resolves technology names directly (without category prefixes) and groups rules into commented blocks per stack, tool, or framework.
 
-### Running the CLI
+### Execution
 
 ```bash
 # After installing globally or linking locally
 gitignore-gen <command> [technologies...] [flags]
 
-# Or without installing globally
+# Or without global installation
 npx @bdev-npm/gitignore-gen <command> [technologies...] [flags]
 ```
 
 ### Commands
 
-| Command | Description |
-| :--- | :--- |
-| `generate` | Compiles `.gitignore` rules for the requested technologies and prints a human-readable summary or raw output. |
-| `write` | Writes the compiled rules directly to `.gitignore` in the current directory with progress feedback and summary stats. |
+| Command    | Description                                                                                                            |
+| :--------- | :--------------------------------------------------------------------------------------------------------------------- |
+| `generate` | Compiles `.gitignore` rules for the specified technologies and displays a readable summary or raw output.              |
+| `write`    | Writes the compiled rules directly to `.gitignore` in the current directory, with a progress indicator and statistics. |
 
 ### Flags
 
-| Flag | Applies to | Description |
-| :--- | :--- | :--- |
-| `--stdout` | `generate` | Prints the raw `.gitignore` content directly to stdout (ideal for piping or redirecting to a file). |
-| `--stats` | `generate` | Includes a summary with included technologies, per-technology rule counts, and shared rules. |
+| Flag       | Applies to | Description                                                                                  |
+| :--------- | :--------- | :------------------------------------------------------------------------------------------- |
+| `--stdout` | `generate` | Prints the raw `.gitignore` content to stdout (ideal for redirection or pipes).              |
+| `--stats`  | `generate` | Displays a summary with included technologies, rule counts per technology, and shared rules. |
 
 ### Examples
 
 ```bash
-# Generate with a human-readable summary
+# Generate with a readable summary
 gitignore-gen generate node laravel vscode
 
-# Print raw .gitignore content with stats
+# Print raw content with statistics
 gitignore-gen generate node typescript --stdout --stats
 
-# Pipe raw output to a custom file
+# Redirect output to a .gitignore file
 gitignore-gen generate macos windows node --stdout > .gitignore
 
 # Write directly to .gitignore in the current directory
 gitignore-gen write node laravel vscode
 ```
 
-### Example Output Structure
+### Output Structure
 
-Generated `.gitignore` files are grouped cleanly by technology:
+Generated `.gitignore` files are grouped by technology:
 
 ```gitignore
 # === Node ===
@@ -144,8 +144,8 @@ npm-debug.log*
 When using `--stats` or `write`, the CLI reports:
 
 * **Included technologies** — Total number of resolved stacks, tools, or frameworks.
-* **Rules per technology** — Breakdown of rule counts contributed by each selection.
-* **Shared rules** — Deduplicated patterns overlapping across multiple technologies.
+* **Rules per technology** — Breakdown of how many rules each selection contributes.
+* **Shared rules** — Deduplicated patterns that match across multiple technologies.
 
 ---
 
@@ -153,14 +153,14 @@ When using `--stats` or `write`, the CLI reports:
 
 Contributions are welcome! See [CONTRIBUTING.md](./CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md).
 
-* **Translate the UI:** Add a new locale file in `src/locales/` following the schema above.
-* **Expand the template catalog:** Add or refine stacks, languages, editors, and frameworks in `public/data.json`.
+* **Translate the interface:** Add a new JSON file in `src/locales/` following the schema above.
+* **Expand the catalog:** Add or improve stacks, languages, editors, and frameworks in `public/data.json`.
 
 ---
 
 ## 📩 Contact & Abuse Reports
 
-To report abuse, harassment, Code of Conduct violations, or other related matters, contact **dev@braco.dev**.
+To report abuse, harassment, Code of Conduct violations, or other related matters, email **dev@braco.dev**.
 
 ---
 
