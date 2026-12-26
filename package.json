@@ -1,14 +1,52 @@
 {
-  "name": "gitignore-generator",
-  "private": true,
-  "version": "1.0.0",
+  "name": "@bdev-os/gitignore-generator",
+  "private": false,
+  "version": "0.1.0",
+  "description": "TypeScript and Vite .gitignore generator with web UI and CLI.",
   "type": "module",
+  "license": "MIT",
+  "author": {
+    "email": "hi@braco.dev",
+    "name": "Brayan Rincon",
+    "url": "htps://braco.dev"
+  },
+  "bin": {
+    "gitignore-gen": "./dist/cli.js"
+  },
+  "keywords": [
+    "bracodev",
+    "developer-tools",
+    "devtools",
+    "gitignore",
+    "gitignore-generator",
+    "open-source",
+    "typescript",
+    "vite"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/gitignore.compiler.js"
+    }
+  },
+  "files": [
+    "dist",
+    "public/data.json",
+    "README.md",
+    "README.es.md",
+    "LICENSE",
+    "NOTICE"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build && pnpm build:cli",
+    "build:cli": "tsup src/cli.ts src/gitignore.compiler.ts src/types.ts --format esm --dts --outDir dist --clean=false",
+    "preview": "vite preview",
+    "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^8.3.5",
     "typescript": "^5.8.2",
     "vite": "^6.2.0"
   }
