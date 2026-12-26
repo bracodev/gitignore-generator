@@ -2,7 +2,9 @@
 
 > Generador limpio y modular de `.gitignore`, disponible como **aplicación web en modo oscuro** y como **CLI en Node.js (`gitignore-gen`)**.
 
-[English](./README.md) • [Contribuir](./CONTRIBUTING.es.md) • [Código de conducta](./CODE_OF_CONDUCT.es.md) • [Licencia](./LICENSE) • [Aviso](./NOTICE)
+[English](./README.md) · [Contribuir](./CONTRIBUTING.es.md) · [Código de conducta](./CODE_OF_CONDUCT.es.md) · [Licencia](./LICENSE) · [Aviso](./NOTICE)
+
+[npm](https://www.npmjs.com/package/@bdev-npm/gitignore-gen) · [![npm version](https://img.shields.io/npm/v/@bdev-npm/gitignore-gen)](https://www.npmjs.com/package/@bdev-npm/gitignore-gen) · [Issues](https://github.com/bracodev/gitignore-generator/issues)
 
 ---
 
