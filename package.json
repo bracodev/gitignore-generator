@@ -1,5 +1,5 @@
 {
-  "name": "@bdev-os/gitignore-generator",
+  "name": "@bdev-npm/gitignore-gen",
   "private": false,
   "version": "0.1.0",
   "description": "TypeScript and Vite .gitignore generator with web UI and CLI.",
@@ -9,6 +9,9 @@
     "email": "hi@braco.dev",
     "name": "Brayan Rincon",
     "url": "https://braco.dev"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "bin": {
     "gitignore-gen": "./dist/cli.js"
@@ -20,6 +23,7 @@
     "gitignore",
     "gitignore-generator",
     "open-source",
+    "tailwindcss",
     "tailwindcss",
     "typescript",
     "vite"
@@ -40,9 +44,8 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "pnpm build:web && pnpm build:cli",
-    "build:web": "tsc --noEmit && vite build",
-    "build:cli": "tsup src/scripts/cli.ts src/scripts/gitignore.compiler.ts src/scripts/types.ts --format esm --dts --outDir dist --clean",
+    "build": "tsc --noEmit && vite build && pnpm build:cli",
+    "build:cli": "tsup src/scripts/cli.ts src/scripts/gitignore.compiler.ts src/scripts/types.ts --format esm --dts --outDir dist --clean=false",
     "preview": "vite preview",
     "prepublishOnly": "pnpm build:cli"
   },
