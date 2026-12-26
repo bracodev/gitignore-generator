@@ -1,98 +1,140 @@
-# ⚡ `.gitignore` Generator
+# @bdev-os/gitignore-generator
 
-> A fast, modular, dark-mode `.gitignore` file generator built with **TypeScript** and **Vite**. Search technologies in real time, combine multiple profiles, deduplicate rules automatically, and inspect shared pattern metrics before copying or downloading.
+> Clean, modular `.gitignore` generator available as both a **dark-mode Web App** and a **Node.js CLI (`gitignore-gen`)**.
 
-![Version](https://img.shields.io/badge/version-0.0.2-22d3ee?style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-6.x-a855f7?style=flat-square&logo=vite&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-18181b?style=flat-square)
-
-🌐 **English** | [Español](./README.es.md)
+[Español](./README.es.md) • [Contributing](./CONTRIBUTING.md) • [Code of Conduct](./CODE_OF_CONDUCT.md) • [License](./LICENSE) • [Notice](./NOTICE)
 
 ---
 
 ## ✨ Features
 
-- **Real-time autocomplete** with keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`).
-- **Local catalog (`public/data.json`)** with zero CORS issues when running locally or deployed as static assets.
-- **Automatic rule deduplication** across combined OS, IDE, framework, language, and tooling templates.
-- **Generation summary legend** showing:
-  - Total number of included technologies
-  - Total number of shared rules (patterns present in 2+ selected profiles)
-  - Per-technology unique rule count
-- **One-click actions**: copy the generated output to the clipboard or download it directly as `.gitignore`.
-- **Modular TypeScript architecture** compiled cleanly from `src/` to `dist/`.
-- **High-contrast dark UI** built with pure CSS custom properties (`#09090b`, `#18181b`, `#22d3ee`, `#a855f7`).
+- 🧩 **Short Template Names**: Use direct tool, language, or framework names (e.g., `node,vscode,laravel`) without category prefixes.
+- 💬 **Commented Output Blocks**: Groups shared rules under `# Shared rules` and keeps each stack, tool, or framework under its own commented header.
+- 📊 **Readable Summary Reports**: Displays included technologies, rule counts per technology, and shared rule totals with `--stats` (no raw JSON dumps).
+- 🔌 **Pipe-Friendly CLI**: Sends progress indicators and `--stats` reports to `stderr` when streaming `.gitignore` output to `stdout`.
+- 🌐 **Web Interface**: Built with TypeScript and Vite in dark mode (`#09090b`, `#18181b`, `#22d3ee`, `#a855f7`).
+- 📦 **Zero-Conflict Deduplication**: Automatically detects and groups duplicate patterns shared across selected templates.
 
 ---
 
-## 🗂️ Project Structure
+## 📦 Installation
+
+### Using `pnpm` (recommended)
+
+```bash
+pnpm add -D @bdev-os/gitignore-generator
+```
+
+Or run it globally:
+
+```bash
+pnpm add -g @bdev-os/gitignore-generator
+```
+
+### Local Development
+
+```bash
+git clone [https://github.com/bracodev/gitignore-generator.git](https://github.com/bracodev/gitignore-generator.git)
+cd gitignore-generator
+pnpm install
+pnpm build
+```
+
+---
+
+## 🖥️ CLI Usage (`gitignore-gen`)
 
 ```text
-gitignore-generator/
-├── index.html
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-├── public/
-│   └── data.json
-└── src/
-    ├── types.ts
-    ├── catalog.service.ts
-    ├── gitignore.compiler.ts
-    ├── dom.view.ts
-    ├── main.ts
-    ├── styles.css
-    └── vite-env.d.ts
+Usage:
+  gitignore-gen list
+  gitignore-gen generate <tool1,tool2,...> [--stats]
+  gitignore-gen write <tool1,tool2,...> [-o <file>] [--stdout] [--stats]
+
+Commands:
+  list                 List all available templates (tool, language, framework).
+  generate             Print the compiled .gitignore to stdout without writing to disk.
+  write                Write the compiled .gitignore to disk and show the resulting summary.
+
+Options:
+  -o, --output <file>  Target output file path (default: .gitignore).
+  --stats              Include the formatted summary report.
+  --stdout             Print the compiled .gitignore to stdout instead of only writing.
+  -h, --help           Show this help message.
+```
+
+### Examples
+
+List all available templates:
+
+```bash
+gitignore-gen list
+```
+
+Preview a `.gitignore` in the terminal without writing to disk:
+
+```bash
+gitignore-gen generate node,vscode,laravel
+```
+
+Preview a `.gitignore` and show the summary report (sent to `stderr` so pipes remain clean):
+
+```bash
+gitignore-gen generate node,vscode --stats
+```
+
+Write directly to `.gitignore` and display the resulting summary:
+
+```bash
+gitignore-gen write node,vscode,laravel
+```
+
+Write to a custom file path:
+
+```bash
+gitignore-gen write node,vscode -o .gitignore.local
+```
+
+Write to disk while streaming the generated content to `stdout` and printing the summary to `stderr`:
+
+```bash
+gitignore-gen write node,vscode --stdout --stats > .gitignore
+```
+
+> **Tip:** If two categories ever share the same template name, you can disambiguate with `category:profile` (as shown by `gitignore-gen list`).
+
+### Sample Output Summary
+
+```text
+✅ File generated: /path/to/project/.gitignore
+📊 Summary of inserted technologies:
+📦 Technologies (2):
+   • Node.js: 24 file type rules
+   • Visual Studio Code: 12 file type rules
+🔁 Shared file type rules: 3
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🛠️ Scripts
 
-### Prerequisites
-
-- **Node.js** 18+
-- **pnpm**
-
-### Installation & Development
-
-```bash
-pnpm install
-pnpm dev
-```
-
-### Build & Preview
-
-```bash
-pnpm build
-pnpm preview
-```
-
-The production bundle is generated inside `dist/`, including `dist/data.json`.
-
----
-
-## 🧩 Architecture Overview
-
-| Module                      | Responsibility                                                                                        |
-| :-------------------------- | :---------------------------------------------------------------------------------------------------- |
-| `src/types.ts`              | Strict TypeScript interfaces for raw catalog data, templates, stats, and banners                      |
-| `src/catalog.service.ts`    | Fetches `data.json`, normalizes categories/templates, and filters autocomplete suggestions            |
-| `src/gitignore.compiler.ts` | Deduplicates patterns, calculates per-technology and shared rule metrics, and triggers file downloads |
-| `src/dom.view.ts`           | Centralizes DOM element queries and rendering (suggestions, chips, summary legend, alerts)            |
-| `src/main.ts`               | Holds application state, binds event listeners, and orchestrates the full workflow                    |
+| Command               | Description                                                                             |
+| :-------------------- | :-------------------------------------------------------------------------------------- |
+| `pnpm dev`            | Starts the Vite development server for the web app.                                     |
+| `pnpm build`          | Runs type checking, builds the web app (`dist/`), and compiles the CLI (`dist/cli.js`). |
+| `pnpm build:cli`      | Compiles the Node.js CLI bundle with `tsup` (ESM + `.d.ts`).                            |
+| `pnpm preview`        | Previews the production web build locally.                                              |
+| `pnpm prepublishOnly` | Runs the full build before publishing to npm.                                           |
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and our [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) before submitting a pull request.
+Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) before opening a pull request.
 
 ---
 
-## 📄 License & Attribution
+## 📄 License
 
-Licensed under the [MIT License](./LICENSE). See [NOTICE](./NOTICE) for attribution details.
+MIT License — see [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for details.
 
-Copyright (c) 2026 **Brayan Rincón (bracodev / bdev)** <hi@braco.dev> — [braco.dev](https://braco.dev)
+Copyright (c) 2026 Brayan Rincón (bracodev / bdev) `<hi@braco.dev>`
