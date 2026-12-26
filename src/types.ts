@@ -10,3 +10,17 @@ export interface GitignoreTemplate {
 }
 
 export type BannerType = "error" | "warning";
+
+export interface TechnologyRuleStat {
+  key: string;
+  label: string;
+  categoryLabel: string;
+  ruleCount: number;
+}
+
+export interface CompiledGitignoreResult {
+  content: string;
+  technologyCount: number;
+  sharedPatternCount: number;
+  perTechnology: TechnologyRuleStat[];
+}

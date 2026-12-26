@@ -34,6 +34,8 @@ node_modules/
 jspm_packages/
 bower_components/
 web_modules/
+pnpm-workspace.yaml
+
 # Logs
 logs
 *.launch
@@ -141,3 +143,4 @@ vendor/
 .vscode/sftp.json
 .vscode/tags
 .devcontainer/
+

@@ -1,41 +1,27 @@
 import "./styles.css";
-import type { BannerType, GitignoreTemplate, RawGitignoreData } from "./types";
+import {
+  fetchGitignoreCatalog,
+  filterTemplateSuggestions,
+} from "./catalog.service";
+import {
+  hideSuggestionsList,
+  hideStatusBannerView,
+  queryDomElements,
+  renderGenerationLegendView,
+  renderSelectedChipsView,
+  renderSuggestionsList,
+  resetOutputView,
+  setGeneratorLoadingView,
+  showStatusBannerView,
+  updateSuggestionHighlight,
+} from "./dom.view";
+import {
+  compileGitignoreFromSelection,
+  triggerGitignoreDownload,
+} from "./gitignore.compiler";
+import type { GitignoreTemplate } from "./types";
 
-const DATA_JSON_URL = "./data.json";
-
-const searchInput = document.getElementById(
-  "template-search-input",
-) as HTMLInputElement;
-const suggestionsList = document.getElementById(
-  "suggestions-list",
-) as HTMLUListElement;
-const selectedChipsContainer = document.getElementById(
-  "selected-chips-container",
-) as HTMLDivElement;
-const selectedCountSpan = document.getElementById(
-  "selected-count",
-) as HTMLSpanElement;
-const clearAllButton = document.getElementById(
-  "clear-all-button",
-) as HTMLButtonElement;
-const generateButton = document.getElementById(
-  "generate-button",
-) as HTMLButtonElement;
-const generateSpinner = document.getElementById(
-  "generate-spinner",
-) as HTMLSpanElement;
-const generateButtonText = document.getElementById(
-  "generate-button-text",
-) as HTMLSpanElement;
-const statusBanner = document.getElementById("status-banner") as HTMLDivElement;
-const outputSection = document.getElementById("output-section") as HTMLElement;
-const gitignoreOutput = document.getElementById(
-  "gitignore-output",
-) as HTMLElement;
-const copyButton = document.getElementById("copy-button") as HTMLButtonElement;
-const downloadButton = document.getElementById(
-  "download-button",
-) as HTMLButtonElement;
+const dom = queryDomElements();
 
 let availableTemplates: GitignoreTemplate[] = [];
 let selectedTemplates: GitignoreTemplate[] = [];
@@ -45,122 +31,65 @@ let latestGeneratedContent = "";
 
 async function initializeApplication(): Promise<void> {
   bindEventListeners();
-  await loadGitignoreCatalog();
+  await loadCatalog();
 }
 
 function bindEventListeners(): void {
-  searchInput.addEventListener("input", handleSearchInput);
-  searchInput.addEventListener("keydown", handleSearchKeydown);
-  clearAllButton.addEventListener("click", clearAllSelections);
-  generateButton.addEventListener("click", handleGenerateClick);
-  copyButton.addEventListener("click", handleCopyToClipboard);
-  downloadButton.addEventListener("click", handleDownloadFile);
+  dom.searchInput.addEventListener("input", handleSearchInput);
+  dom.searchInput.addEventListener("keydown", handleSearchKeydown);
+  dom.clearAllButton.addEventListener("click", clearAllSelections);
+  dom.generateButton.addEventListener("click", handleGenerateClick);
+  dom.copyButton.addEventListener("click", handleCopyToClipboard);
+  dom.downloadButton.addEventListener("click", handleDownloadFile);
 
   document.addEventListener("click", (event: MouseEvent) => {
     const target = event.target as HTMLElement | null;
     if (!target?.closest(".autocomplete-container")) {
-      hideSuggestions();
+      closeSuggestions();
     }
   });
 }
 
-function formatLabel(rawKey: string): string {
-  return rawKey
-    .replaceAll("_", " ")
-    .replace(/\b\w/g, (character) => character.toUpperCase());
-}
-
-function extractTemplatesFromData(
-  rawData: RawGitignoreData,
-): GitignoreTemplate[] {
-  const templatesByUniqueKey = new Map<string, GitignoreTemplate>();
-
-  Object.entries(rawData || {}).forEach(([categoryKey, categoryEntries]) => {
-    if (!categoryEntries || typeof categoryEntries !== "object") {
-      return;
-    }
-
-    const categoryLabel = formatLabel(categoryKey);
-
-    Object.entries(categoryEntries).forEach(([templateKey, rules]) => {
-      if (!Array.isArray(rules)) {
-        return;
-      }
-
-      const uniqueKey = `${categoryKey}:${templateKey}`;
-      const existingEntry = templatesByUniqueKey.get(uniqueKey);
-
-      if (existingEntry) {
-        existingEntry.rules = existingEntry.rules.concat(rules);
-        return;
-      }
-
-      templatesByUniqueKey.set(uniqueKey, {
-        key: uniqueKey,
-        id: templateKey,
-        category: categoryKey,
-        categoryLabel,
-        text: formatLabel(templateKey),
-        rules: rules.slice(),
-      });
-    });
-  });
-
-  return Array.from(templatesByUniqueKey.values());
-}
-
-async function loadGitignoreCatalog(): Promise<void> {
-  setLoadingState(true);
-  hideStatusBanner();
+async function loadCatalog(): Promise<void> {
+  setGeneratorLoadingView(dom, true);
+  hideStatusBannerView(dom);
 
   try {
-    const response = await fetch(DATA_JSON_URL);
-    if (!response.ok) {
-      throw new Error(`Error HTTP ${response.status}`);
-    }
-
-    const rawData = (await response.json()) as RawGitignoreData;
-    availableTemplates = extractTemplatesFromData(rawData);
+    availableTemplates = await fetchGitignoreCatalog();
   } catch {
-    showStatusBanner(
+    showStatusBannerView(
+      dom,
       "No se pudo cargar <strong>data.json</strong>. Ejecuta el proyecto desde un servidor HTTP local.",
       "error",
     );
   } finally {
-    setLoadingState(false);
+    setGeneratorLoadingView(dom, false);
   }
 }
 
 function handleSearchInput(): void {
-  const query = searchInput.value.trim().toLowerCase();
-  if (!query) {
-    hideSuggestions();
+  filteredSuggestions = filterTemplateSuggestions(
+    availableTemplates,
+    selectedTemplates,
+    dom.searchInput.value,
+  );
+
+  if (!dom.searchInput.value.trim()) {
+    closeSuggestions();
     return;
   }
 
-  filteredSuggestions = availableTemplates
-    .filter((template) => {
-      const alreadySelected = selectedTemplates.some(
-        (item) => item.key === template.key,
-      );
-      if (alreadySelected) {
-        return false;
-      }
-
-      return (
-        template.text.toLowerCase().includes(query) ||
-        template.id.toLowerCase().includes(query) ||
-        template.categoryLabel.toLowerCase().includes(query)
-      );
-    })
-    .slice(0, 14);
-
   activeSuggestionIndex = -1;
-  renderSuggestions();
+  renderSuggestionsList(
+    dom,
+    filteredSuggestions,
+    activeSuggestionIndex,
+    selectTemplate,
+  );
 }
 
 function handleSearchKeydown(event: KeyboardEvent): void {
-  if (suggestionsList.classList.contains("hidden")) {
+  if (dom.suggestionsList.classList.contains("hidden")) {
     return;
   }
 
@@ -170,11 +99,11 @@ function handleSearchKeydown(event: KeyboardEvent): void {
       activeSuggestionIndex + 1,
       filteredSuggestions.length - 1,
     );
-    updateActiveSuggestionHighlight();
+    updateSuggestionHighlight(dom, activeSuggestionIndex);
   } else if (event.key === "ArrowUp") {
     event.preventDefault();
     activeSuggestionIndex = Math.max(activeSuggestionIndex - 1, 0);
-    updateActiveSuggestionHighlight();
+    updateSuggestionHighlight(dom, activeSuggestionIndex);
   } else if (event.key === "Enter") {
     event.preventDefault();
     const selectedSuggestion =
@@ -186,196 +115,66 @@ function handleSearchKeydown(event: KeyboardEvent): void {
       selectTemplate(selectedSuggestion);
     }
   } else if (event.key === "Escape") {
-    hideSuggestions();
+    closeSuggestions();
   }
 }
 
-function renderSuggestions(): void {
-  suggestionsList.innerHTML = "";
-
-  if (filteredSuggestions.length === 0) {
-    const emptyItem = document.createElement("li");
-    emptyItem.className = "suggestion-item";
-    emptyItem.textContent = "No se encontraron coincidencias.";
-    suggestionsList.appendChild(emptyItem);
-    suggestionsList.classList.remove("hidden");
-    searchInput.setAttribute("aria-expanded", "true");
-    return;
-  }
-
-  filteredSuggestions.forEach((template, index) => {
-    const listItem = document.createElement("li");
-    listItem.className = "suggestion-item";
-    listItem.setAttribute("role", "option");
-    if (index === activeSuggestionIndex) {
-      listItem.classList.add("active");
-    }
-
-    const nameSpan = document.createElement("span");
-    nameSpan.textContent = template.text;
-
-    const categorySpan = document.createElement("span");
-    categorySpan.className = "suggestion-id";
-    categorySpan.textContent = `${template.categoryLabel} · ${template.id}`;
-
-    listItem.appendChild(nameSpan);
-    listItem.appendChild(categorySpan);
-    listItem.addEventListener("click", () => selectTemplate(template));
-    suggestionsList.appendChild(listItem);
-  });
-
-  suggestionsList.classList.remove("hidden");
-  searchInput.setAttribute("aria-expanded", "true");
-}
-
-function updateActiveSuggestionHighlight(): void {
-  const items =
-    suggestionsList.querySelectorAll<HTMLLIElement>(".suggestion-item");
-  items.forEach((item, index) => {
-    item.classList.toggle("active", index === activeSuggestionIndex);
-  });
-}
-
-function hideSuggestions(): void {
-  suggestionsList.classList.add("hidden");
-  searchInput.setAttribute("aria-expanded", "false");
+function closeSuggestions(): void {
   activeSuggestionIndex = -1;
+  hideSuggestionsList(dom);
 }
 
 function selectTemplate(template: GitignoreTemplate): void {
-  const exists = selectedTemplates.some((item) => item.key === template.key);
-  if (exists) {
+  const alreadySelected = selectedTemplates.some(
+    (item) => item.key === template.key,
+  );
+  if (alreadySelected) {
     return;
   }
 
   selectedTemplates.push(template);
-  searchInput.value = "";
-  hideSuggestions();
-  hideStatusBanner();
-  renderSelectedChips();
+  dom.searchInput.value = "";
+  closeSuggestions();
+  hideStatusBannerView(dom);
+  renderSelectedChipsView(dom, selectedTemplates, removeTemplateByKey);
 }
 
 function removeTemplateByKey(templateKey: string): void {
   selectedTemplates = selectedTemplates.filter(
     (item) => item.key !== templateKey,
   );
-  renderSelectedChips();
+  renderSelectedChipsView(dom, selectedTemplates, removeTemplateByKey);
 }
 
 function clearAllSelections(): void {
   selectedTemplates = [];
   latestGeneratedContent = "";
-  gitignoreOutput.textContent = "";
-  outputSection.classList.add("hidden");
-  hideStatusBanner();
-  renderSelectedChips();
-}
-
-function renderSelectedChips(): void {
-  selectedChipsContainer.innerHTML = "";
-  selectedCountSpan.textContent = String(selectedTemplates.length);
-
-  if (selectedTemplates.length === 0) {
-    clearAllButton.classList.add("hidden");
-    const hint = document.createElement("span");
-    hint.className = "empty-chips-hint";
-    hint.textContent = "Aún no has seleccionado ninguna plantilla.";
-    selectedChipsContainer.appendChild(hint);
-    return;
-  }
-
-  clearAllButton.classList.remove("hidden");
-
-  selectedTemplates.forEach((template) => {
-    const chip = document.createElement("div");
-    chip.className = "chip";
-
-    const label = document.createElement("span");
-    label.textContent = `${template.text} (${template.categoryLabel})`;
-
-    const removeButton = document.createElement("button");
-    removeButton.type = "button";
-    removeButton.className = "chip-remove-btn";
-    removeButton.textContent = "×";
-    removeButton.setAttribute("aria-label", `Eliminar ${template.text}`);
-    removeButton.addEventListener("click", () =>
-      removeTemplateByKey(template.key),
-    );
-
-    chip.appendChild(label);
-    chip.appendChild(removeButton);
-    selectedChipsContainer.appendChild(chip);
-  });
-}
-
-function compileGitignoreFromSelection(templates: GitignoreTemplate[]): string {
-  const seenPatterns = new Set<string>();
-  const lines: string[] = [
-    "# Generated from local data.json",
-    `# Profiles: ${templates.map((item) => item.key).join(", ")}`,
-    "",
-  ];
-
-  templates.forEach((template) => {
-    lines.push(`### ${template.categoryLabel}: ${template.text} ###`);
-
-    template.rules.forEach((entry) => {
-      const trimmedEntry = String(entry).trim();
-      if (!trimmedEntry) {
-        return;
-      }
-
-      if (trimmedEntry.startsWith("#")) {
-        lines.push(entry);
-        return;
-      }
-
-      if (seenPatterns.has(trimmedEntry)) {
-        return;
-      }
-
-      seenPatterns.add(trimmedEntry);
-      lines.push(entry);
-    });
-
-    lines.push("");
-  });
-
-  return (
-    lines
-      .join("\n")
-      .replace(/\n{3,}/g, "\n\n")
-      .trimEnd() + "\n"
-  );
+  resetOutputView(dom);
+  hideStatusBannerView(dom);
+  renderSelectedChipsView(dom, selectedTemplates, removeTemplateByKey);
 }
 
 function handleGenerateClick(): void {
   if (selectedTemplates.length === 0) {
-    showStatusBanner(
+     showStatusBannerView(
+      dom,
       "Selecciona al menos una plantilla antes de generar el archivo.",
       "warning",
     );
     return;
   }
 
-  setLoadingState(true);
-  hideStatusBanner();
+  setGeneratorLoadingView(dom, true);
+  hideStatusBannerView(dom);
 
-  const generatedText = compileGitignoreFromSelection(selectedTemplates);
-  latestGeneratedContent = generatedText;
-  gitignoreOutput.textContent = generatedText;
-  outputSection.classList.remove("hidden");
-  outputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  const compiledResult = compileGitignoreFromSelection(selectedTemplates);
+  latestGeneratedContent = compiledResult.content;
+  dom.gitignoreOutput.textContent = compiledResult.content;
+  renderGenerationLegendView(dom, compiledResult);
+  dom.outputSection.classList.remove("hidden");
+  dom.outputSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-  setLoadingState(false);
-}
-
-function setLoadingState(isLoading: boolean): void {
-  generateButton.disabled = isLoading;
-  generateSpinner.classList.toggle("hidden", !isLoading);
-  generateButtonText.textContent = isLoading
-    ? "Procesando..."
-    : "Generar .gitignore";
+  setGeneratorLoadingView(dom, false);
 }
 
 async function handleCopyToClipboard(): Promise<void> {
@@ -385,15 +184,17 @@ async function handleCopyToClipboard(): Promise<void> {
 
   try {
     await navigator.clipboard.writeText(latestGeneratedContent);
-    const originalLabel = copyButton.textContent ?? "Copiar al portapapeles";
-    copyButton.textContent = "¡Copiado!";
-    copyButton.disabled = true;
+    const originalLabel =
+      dom.copyButton.textContent ?? "Copiar al portapapeles";
+    dom.copyButton.textContent = "¡Copiado!";
+    dom.copyButton.disabled = true;
     setTimeout(() => {
-      copyButton.textContent = originalLabel;
-      copyButton.disabled = false;
+      dom.copyButton.textContent = originalLabel;
+      dom.copyButton.disabled = false;
     }, 1800);
   } catch {
-    showStatusBanner(
+    showStatusBannerView(
+      dom,
       "No se pudo copiar automáticamente al portapapeles. Selecciona el texto manualmente.",
       "warning",
     );
@@ -405,27 +206,7 @@ function handleDownloadFile(): void {
     return;
   }
 
-  const blob = new Blob([latestGeneratedContent], {
-    type: "text/plain;charset=utf-8",
-  });
-  const objectUrl = URL.createObjectURL(blob);
-  const temporaryLink = document.createElement("a");
-  temporaryLink.href = objectUrl;
-  temporaryLink.download = ".gitignore";
-  document.body.appendChild(temporaryLink);
-  temporaryLink.click();
-  document.body.removeChild(temporaryLink);
-  URL.revokeObjectURL(objectUrl);
-}
-
-function showStatusBanner(messageHtml: string, type: BannerType): void {
-  statusBanner.innerHTML = messageHtml;
-  statusBanner.className = `status-banner ${type}`;
-}
-
-function hideStatusBanner(): void {
-  statusBanner.classList.add("hidden");
-  statusBanner.innerHTML = "";
+  triggerGitignoreDownload(latestGeneratedContent);
 }
 
 document.addEventListener("DOMContentLoaded", initializeApplication);
