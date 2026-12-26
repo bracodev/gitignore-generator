@@ -1,79 +1,87 @@
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Generador de .gitignore</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <main class="app-container">
-      <header class="app-header">
-        <div class="badge">Toptal API Wrapper</div>
-        <h1>Generador de <span>.gitignore</span></h1>
-        <p class="subtitle">
-          Crea archivos de exclusión limpios para tus proyectos en segundos
-          combinando sistemas operativos, IDEs y frameworks.
-        </p>
-      </header>
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de .gitignore — BRACODEV</title>
+  <meta name="description" content="Generador modular de archivos .gitignore en modo oscuro y CLI de Node.js por BRACODEV.">
+  <meta name="author" content="BRACODEV (https://braco.dev)">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" type="image/webp" href="https://braco.dev/logo-square.webp">
+  <meta property="og:title" content="Generador de .gitignore — BRACODEV">
+  <meta property="og:description" content="Combina sistemas operativos, IDEs, lenguajes y frameworks en segundos.">
+  <meta property="og:image" content="https://braco.dev/og-image.webp">
+  <meta property="og:url" content="https://braco.dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#09090b] text-[#fafafa] flex flex-col">
+  <div class="bdev-gradient-bar h-1 w-full"></div>
 
-      <section
-        class="card controls-section"
-        aria-label="Selector de plantillas"
-      >
-        <div class="search-wrapper">
-          <label for="template-search-input" class="input-label"
-            >Buscar tecnologías</label
-          >
-          <div class="autocomplete-container">
+  <header class="relative w-full overflow-hidden border-b border-[#1f1f23] bg-[#09090b]">
+    <div class="bdev-orb-cyan pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full blur-3xl"></div>
+    <div class="bdev-orb-purple pointer-events-none absolute -top-20 -right-24 h-80 w-80 rounded-full blur-3xl"></div>
+
+    <div class="relative mx-auto flex max-w-4xl flex-col items-center gap-5 px-5 py-12 text-center">
+      <div class="flex w-full items-center justify-between gap-4 pb-2">
+        <a href="https://braco.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5">
+          <img src="https://braco.dev/logo.webp" alt="BRACODEV" class="h-7 w-auto">
+        </a>
+        <a href="https://github.com/bracodev/gitignore-generator" target="_blank" rel="noopener noreferrer" class="bdev-link text-sm font-medium">
+          <span>GitHub</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <span class="bdev-badge rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider">
+        <span class="bdev-badge__dot" aria-hidden="true"></span>
+        @bdev-os/gitignore-generator
+      </span>
+
+      <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">
+        Generador de <span class="bdev-gradient-text font-mono">.gitignore</span>
+      </h1>
+
+      <p class="max-w-xl text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
+        Crea archivos de exclusión limpios para tus proyectos combinando sistemas operativos, editores, lenguajes y frameworks en segundos.
+      </p>
+    </div>
+  </header>
+
+  <main class="w-full flex-1 bg-[#09090b]">
+    <div class="mx-auto flex max-w-4xl flex-col gap-6 px-5 py-10">
+      <section class="bdev-card p-6 sm:p-7 flex flex-col gap-5" aria-label="Selector de plantillas">
+        <div class="flex flex-col gap-2">
+          <label for="template-search-input" class="text-sm font-semibold text-[#a1a1aa]">Buscar tecnologías</label>
+          <div class="autocomplete-container relative">
             <input
               type="text"
               id="template-search-input"
-              class="search-input"
-              placeholder="Ej. windows, nodejs, laravel, vscode, macos..."
+              class="w-full rounded-lg border border-[#27272a] bg-[#09090b] px-4 py-3 text-sm text-[#fafafa] transition focus:border-[#22d3ee] focus:outline-none focus:ring-2 focus:ring-[#22d3ee]/20"
+              placeholder="Ej. windows, node, laravel, vscode, macos..."
               autocomplete="off"
               aria-autocomplete="list"
               aria-expanded="false"
               aria-controls="suggestions-list"
-            />
-            <ul
-              id="suggestions-list"
-              class="suggestions-list hidden"
-              role="listbox"
-            ></ul>
+            >
+            <ul id="suggestions-list" class="suggestions-list hidden absolute left-0 right-0 top-[calc(100%+0.35rem)] z-20 max-h-60 overflow-y-auto rounded-lg border border-[#27272a] bg-[#121215] shadow-2xl" role="listbox"></ul>
           </div>
         </div>
 
-        <div class="chips-header">
-          <span class="input-label"
-            >Seleccionados (<span id="selected-count">0</span>)</span
-          >
-          <button type="button" id="clear-all-button" class="btn-text hidden">
-            Limpiar todo
-          </button>
-        </div>
-        <div
-          id="selected-chips-container"
-          class="chips-container"
-          aria-live="polite"
-        >
-          <span class="empty-chips-hint"
-            >Aún no has seleccionado ninguna plantilla.</span
-          >
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-[#a1a1aa]">Seleccionados (<span id="selected-count">0</span>)</span>
+            <button type="button" id="clear-all-button" class="hidden cursor-pointer text-xs font-medium text-[#71717a] underline transition hover:text-[#f87171]">Limpiar todo</button>
+          </div>
+          <div id="selected-chips-container" class="flex min-h-[46px] flex-wrap items-center gap-2 rounded-lg border border-dashed border-[#27272a] bg-[#09090b] p-2.5" aria-live="polite">
+            <span class="empty-chips-hint">Aún no has seleccionado ninguna plantilla.</span>
+          </div>
         </div>
 
-        <div class="actions-row">
-          <button type="button" id="generate-button" class="btn btn-primary">
-            <span
-              class="spinner hidden"
-              id="generate-spinner"
-              aria-hidden="true"
-            ></span>
+        <div class="flex justify-end no-print">
+          <button type="button" id="generate-button" class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#22d3ee] px-5 py-2.5 text-sm font-semibold text-[#09090b] transition hover:bg-[#06b6d4] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+            <span class="spinner hidden" id="generate-spinner" aria-hidden="true"></span>
             <span id="generate-button-text">Generar .gitignore</span>
           </button>
         </div>
@@ -81,36 +89,37 @@
         <div id="status-banner" class="status-banner hidden" role="alert"></div>
       </section>
 
-      <section
-        id="output-section"
-        class="card output-section hidden"
-        aria-label="Resultado generado"
-      >
-        <div class="output-header">
-          <div class="output-title-group">
-            <h2>Vista previa</h2>
-            <span class="file-tag">.gitignore</span>
+      <section id="output-section" class="bdev-card bdev-card--dark bdev-callout--accent hidden p-6 sm:p-7 flex flex-col gap-5" aria-label="Resultado generado">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-lg font-semibold text-[#fafafa]">Vista previa</h2>
+            <span class="rounded border border-[#27272a] bg-[#09090b] px-2 py-0.5 font-mono text-xs text-[#22d3ee]">.gitignore</span>
           </div>
-          <div class="output-actions">
-            <button type="button" id="copy-button" class="btn btn-secondary">
-              Copiar al portapapeles
-            </button>
-            <button type="button" id="download-button" class="btn btn-accent">
-              Descargar .gitignore
-            </button>
+          <div class="flex w-full flex-wrap gap-2.5 sm:w-auto no-print">
+            <button type="button" id="copy-button" class="flex-1 cursor-pointer rounded-lg border border-[#27272a] bg-[#18181b] px-4 py-2 text-sm font-semibold text-[#fafafa] transition hover:border-[#22d3ee] hover:bg-[#27272a] disabled:opacity-60 sm:flex-none">Copiar al portapapeles</button>
+            <button type="button" id="download-button" class="flex-1 cursor-pointer rounded-lg bg-[#a855f7] px-4 py-2 text-sm font-semibold text-[#fafafa] transition hover:bg-[#9333ea] sm:flex-none">Descargar .gitignore</button>
           </div>
         </div>
-        <div
-          id="generation-summary"
-          class="summary-legend hidden"
-          aria-live="polite"
-        ></div>
-        <div class="code-container">
-          <pre><code id="gitignore-output"></code></pre>
+
+        <div id="generation-summary" class="summary-legend hidden" aria-live="polite"></div>
+
+        <div class="max-h-[460px] overflow-auto rounded-lg border border-[#27272a] bg-[#09090b] p-4">
+          <pre class="m-0 whitespace-pre font-mono text-xs leading-relaxed text-[#fafafa] sm:text-[13px]"><code id="gitignore-output"></code></pre>
         </div>
       </section>
-    </main>
+    </div>
+  </main>
 
-    <script type="module" src="./src/scripts/main.ts"></script>
-  </body>
+  <footer class="border-t border-[#a855f7]/30 bg-[#09090b] py-6 no-print">
+    <div class="mx-auto flex max-w-4xl flex-col items-center justify-between gap-3 px-5 text-xs text-[#71717a] sm:flex-row">
+      <p>Copyright © 2026 <strong class="text-[#a1a1aa]">BRACODEV</strong> · <a href="mailto:hi@braco.dev" class="hover:text-[#22d3ee]">hi@braco.dev</a></p>
+      <div class="flex items-center gap-4">
+        <a href="https://braco.dev" target="_blank" rel="noopener noreferrer" class="bdev-link">braco.dev</a>
+        <a href="https://github.com/bracodev-ia" target="_blank" rel="noopener noreferrer" class="bdev-link">bracodev-ia</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/scripts/main.ts"></script>
+</body>
 </html>
