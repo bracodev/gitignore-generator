@@ -1,4 +1,5 @@
-# `.gitignore` Generator (`@bdev-npm/gitignore-gen`)
+# Generator `.gitignore`
+`@bdev-npm/gitignore-gen`
 
 Modular `.gitignore` generator built with **TypeScript**, **Vite**, and **Tailwind CSS v4**, featuring a **multi-language web interface (i18n)** and a **Node.js CLI**.
 

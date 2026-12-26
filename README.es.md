@@ -1,4 +1,5 @@
-# Generador de `.gitignore` (`@bdev-npm/gitignore-gen`)
+# Generador de `.gitignore`
+`@bdev-npm/gitignore-gen`
 
 Generador modular de archivos `.gitignore` desarrollado con **TypeScript**, **Vite** y **Tailwind CSS v4**, con **interfaz web multiidioma (i18n)** y **CLI para Node.js**.
 
