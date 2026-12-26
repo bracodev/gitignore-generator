@@ -1,5 +1,5 @@
 {
-  "name": "@bdev-os/gitignore-generator",
+  "name": "@bdev-npm/gitignore-gen",
   "private": false,
   "version": "0.1.0",
   "description": "TypeScript and Vite .gitignore generator with web UI and CLI.",
@@ -9,6 +9,9 @@
     "email": "hi@braco.dev",
     "name": "Brayan Rincon",
     "url": "https://braco.dev"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "bin": {
     "gitignore-gen": "./dist/cli.js"
