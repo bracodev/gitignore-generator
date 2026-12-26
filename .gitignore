@@ -82,6 +82,14 @@ out/
 .nuxt
 .output
 
+# Build outputs
+web/
+dist-web/
+
+# Local helper files
+export-project.sh
+project_context.md
+
 # Cache & Temporary
 .cache/
 .temp/
