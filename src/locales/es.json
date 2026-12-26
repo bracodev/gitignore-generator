@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "code": "es",
+    "abbr": "ES",
+    "name": "Español",
+    "englishName": "Spanish",
+    "flag": "🇪🇸"
+  },
+  "messages": {
+    "metaTitle": "Generador de .gitignore — BRACODEV",
+    "metaDescription": "Generador modular de archivos .gitignore en modo oscuro y CLI de Node.js por BRACODEV.",
+    "githubLinkLabel": "Abrir repositorio en GitHub",
+    "languageSwitchLabel": "Selector de idioma",
+    "heroTitlePrefix": "Generador de",
+    "heroSubtitle": "Crea archivos de exclusión limpios para tus proyectos combinando sistemas operativos, editores, lenguajes y frameworks en segundos.",
+    "searchLabel": "Buscar tecnologías",
+    "searchPlaceholder": "Ej. windows, node, laravel, vscode, macos...",
+    "noMatches": "No se encontraron coincidencias.",
+    "selectedLabel": "Seleccionados",
+    "clearAll": "Limpiar todo",
+    "emptySelectionHint": "Aún no has seleccionado ninguna plantilla.",
+    "removeTemplateAria": "Eliminar {name}",
+    "generateButton": "Generar .gitignore",
+    "processingButton": "Procesando...",
+    "previewHeading": "Vista previa",
+    "copyButton": "Copiar al portapapeles",
+    "copiedButton": "¡Copiado!",
+    "downloadButton": "Descargar .gitignore",
+    "summaryTechnologiesIncluded": "Tecnologías incluidas",
+    "summarySharedRules": "Reglas compartidas",
+    "catalogLoadErrorHtml": "No se pudo cargar <strong>data.json</strong>. Ejecuta el proyecto desde un servidor HTTP local.",
+    "emptySelectionWarning": "Selecciona al menos una plantilla antes de generar el archivo.",
+    "clipboardCopyWarning": "No se pudo copiar automáticamente al portapapeles. Selecciona el texto manualmente."
+  }
+}
