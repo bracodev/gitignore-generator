@@ -1,7 +1,8 @@
+import { translate } from "./i18n/i18n.service";
 import type {
   BannerType,
   CompiledGitignoreResult,
-  GitignoreTemplate,
+  GitignoreTemplate
 } from "./types";
 
 export interface DomElements {
@@ -23,40 +24,20 @@ export interface DomElements {
 
 export function queryDomElements(): DomElements {
   return {
-    searchInput: document.getElementById(
-      "template-search-input",
-    ) as HTMLInputElement,
-    suggestionsList: document.getElementById(
-      "suggestions-list",
-    ) as HTMLUListElement,
-    selectedChipsContainer: document.getElementById(
-      "selected-chips-container",
-    ) as HTMLDivElement,
-    selectedCountSpan: document.getElementById(
-      "selected-count",
-    ) as HTMLSpanElement,
-    clearAllButton: document.getElementById(
-      "clear-all-button",
-    ) as HTMLButtonElement,
-    generateButton: document.getElementById(
-      "generate-button",
-    ) as HTMLButtonElement,
-    generateSpinner: document.getElementById(
-      "generate-spinner",
-    ) as HTMLSpanElement,
-    generateButtonText: document.getElementById(
-      "generate-button-text",
-    ) as HTMLSpanElement,
+    searchInput: document.getElementById("template-search-input") as HTMLInputElement,
+    suggestionsList: document.getElementById("suggestions-list") as HTMLUListElement,
+    selectedChipsContainer: document.getElementById("selected-chips-container") as HTMLDivElement,
+    selectedCountSpan: document.getElementById("selected-count") as HTMLSpanElement,
+    clearAllButton: document.getElementById("clear-all-button") as HTMLButtonElement,
+    generateButton: document.getElementById("generate-button") as HTMLButtonElement,
+    generateSpinner: document.getElementById("generate-spinner") as HTMLSpanElement,
+    generateButtonText: document.getElementById("generate-button-text") as HTMLSpanElement,
     statusBanner: document.getElementById("status-banner") as HTMLDivElement,
     outputSection: document.getElementById("output-section") as HTMLElement,
-    generationSummary: document.getElementById(
-      "generation-summary",
-    ) as HTMLDivElement,
+    generationSummary: document.getElementById("generation-summary") as HTMLDivElement,
     gitignoreOutput: document.getElementById("gitignore-output") as HTMLElement,
     copyButton: document.getElementById("copy-button") as HTMLButtonElement,
-    downloadButton: document.getElementById(
-      "download-button",
-    ) as HTMLButtonElement,
+    downloadButton: document.getElementById("download-button") as HTMLButtonElement
   };
 }
 
@@ -64,14 +45,14 @@ export function renderSuggestionsList(
   dom: DomElements,
   suggestions: GitignoreTemplate[],
   activeIndex: number,
-  onSelect: (template: GitignoreTemplate) => void,
+  onSelect: (template: GitignoreTemplate) => void
 ): void {
   dom.suggestionsList.innerHTML = "";
 
   if (suggestions.length === 0) {
     const emptyItem = document.createElement("li");
     emptyItem.className = "suggestion-item";
-    emptyItem.textContent = "No se encontraron coincidencias.";
+    emptyItem.textContent = translate("noMatches");
     dom.suggestionsList.appendChild(emptyItem);
     dom.suggestionsList.classList.remove("hidden");
     dom.searchInput.setAttribute("aria-expanded", "true");
@@ -105,10 +86,9 @@ export function renderSuggestionsList(
 
 export function updateSuggestionHighlight(
   dom: DomElements,
-  activeIndex: number,
+  activeIndex: number
 ): void {
-  const items =
-    dom.suggestionsList.querySelectorAll<HTMLLIElement>(".suggestion-item");
+  const items = dom.suggestionsList.querySelectorAll<HTMLLIElement>(".suggestion-item");
   items.forEach((item, index) => {
     item.classList.toggle("active", index === activeIndex);
   });
@@ -122,7 +102,7 @@ export function hideSuggestionsList(dom: DomElements): void {
 export function renderSelectedChipsView(
   dom: DomElements,
   selectedTemplates: GitignoreTemplate[],
-  onRemove: (templateKey: string) => void,
+  onRemove: (templateKey: string) => void
 ): void {
   dom.selectedChipsContainer.innerHTML = "";
   dom.selectedCountSpan.textContent = String(selectedTemplates.length);
@@ -131,7 +111,7 @@ export function renderSelectedChipsView(
     dom.clearAllButton.classList.add("hidden");
     const hint = document.createElement("span");
     hint.className = "empty-chips-hint";
-    hint.textContent = "Aún no has seleccionado ninguna plantilla.";
+    hint.textContent = translate("emptySelectionHint");
     dom.selectedChipsContainer.appendChild(hint);
     return;
   }
@@ -149,7 +129,10 @@ export function renderSelectedChipsView(
     removeButton.type = "button";
     removeButton.className = "chip-remove-btn";
     removeButton.textContent = "×";
-    removeButton.setAttribute("aria-label", `Eliminar ${template.text}`);
+    removeButton.setAttribute(
+      "aria-label",
+      translate("removeTemplateAria", { name: template.text })
+    );
     removeButton.addEventListener("click", () => onRemove(template.key));
 
     chip.appendChild(label);
@@ -160,7 +143,7 @@ export function renderSelectedChipsView(
 
 export function renderGenerationLegendView(
   dom: DomElements,
-  result: CompiledGitignoreResult,
+  result: CompiledGitignoreResult
 ): void {
   dom.generationSummary.innerHTML = "";
 
@@ -170,7 +153,7 @@ export function renderGenerationLegendView(
   const technologiesCard = document.createElement("div");
   technologiesCard.className = "summary-stat";
   const technologiesLabel = document.createElement("span");
-  technologiesLabel.textContent = "Tecnologías incluidas";
+  technologiesLabel.textContent = translate("summaryTechnologiesIncluded");
   const technologiesValue = document.createElement("strong");
   technologiesValue.textContent = String(result.technologyCount);
   technologiesCard.append(technologiesLabel, technologiesValue);
@@ -178,7 +161,7 @@ export function renderGenerationLegendView(
   const sharedCard = document.createElement("div");
   sharedCard.className = "summary-stat summary-stat--shared";
   const sharedLabel = document.createElement("span");
-  sharedLabel.textContent = "Reglas compartidas";
+  sharedLabel.textContent = translate("summarySharedRules");
   const sharedValue = document.createElement("strong");
   sharedValue.textContent = String(result.sharedPatternCount);
   sharedCard.append(sharedLabel, sharedValue);
@@ -209,19 +192,19 @@ export function renderGenerationLegendView(
 
 export function setGeneratorLoadingView(
   dom: DomElements,
-  isLoading: boolean,
+  isLoading: boolean
 ): void {
   dom.generateButton.disabled = isLoading;
   dom.generateSpinner.classList.toggle("hidden", !isLoading);
   dom.generateButtonText.textContent = isLoading
-    ? "Procesando..."
-    : "Generar .gitignore";
+    ? translate("processingButton")
+    : translate("generateButton");
 }
 
 export function showStatusBannerView(
   dom: DomElements,
   messageHtml: string,
-  type: BannerType,
+  type: BannerType
 ): void {
   dom.statusBanner.innerHTML = messageHtml;
   dom.statusBanner.className = `status-banner ${type}`;

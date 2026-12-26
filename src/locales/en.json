@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "code": "en",
+    "abbr": "EN",
+    "name": "English",
+    "englishName": "English",
+    "flag": "🇺🇸"
+  },
+  "messages": {
+    "metaTitle": ".gitignore Generator — BRACODEV",
+    "metaDescription": "Modular dark-mode .gitignore generator and Node.js CLI by BRACODEV.",
+    "githubLinkLabel": "Open repository on GitHub",
+    "languageSwitchLabel": "Language selector",
+    "heroTitlePrefix": "Generator for",
+    "heroSubtitle": "Build clean ignore files for your projects by combining operating systems, editors, languages, and frameworks in seconds.",
+    "searchLabel": "Search technologies",
+    "searchPlaceholder": "e.g. windows, node, laravel, vscode, macos...",
+    "noMatches": "No matching templates found.",
+    "selectedLabel": "Selected",
+    "clearAll": "Clear all",
+    "emptySelectionHint": "You have not selected any templates yet.",
+    "removeTemplateAria": "Remove {name}",
+    "generateButton": "Generate .gitignore",
+    "processingButton": "Processing...",
+    "previewHeading": "Preview",
+    "copyButton": "Copy to clipboard",
+    "copiedButton": "Copied!",
+    "downloadButton": "Download .gitignore",
+    "summaryTechnologiesIncluded": "Technologies included",
+    "summarySharedRules": "Shared rules",
+    "catalogLoadErrorHtml": "Could not load <strong>data.json</strong>. Run the project from a local HTTP server.",
+    "emptySelectionWarning": "Select at least one template before generating the file.",
+    "clipboardCopyWarning": "Could not copy automatically to the clipboard. Please select the text manually."
+  }
+}

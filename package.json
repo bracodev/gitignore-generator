@@ -8,7 +8,7 @@
   "author": {
     "email": "hi@braco.dev",
     "name": "Brayan Rincon",
-    "url": "htps://braco.dev"
+    "url": "https://braco.dev"
   },
   "bin": {
     "gitignore-gen": "./dist/cli.js"
@@ -20,6 +20,7 @@
     "gitignore",
     "gitignore-generator",
     "open-source",
+    "tailwindcss",
     "typescript",
     "vite"
   ],
@@ -40,12 +41,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && pnpm build:cli",
-    "build:cli": "tsup src/cli.ts src/gitignore.compiler.ts src/types.ts --format esm --dts --outDir dist --clean=false",
+    "build:cli": "tsup src/scripts/cli.ts src/scripts/gitignore.compiler.ts src/scripts/types.ts --format esm --dts --outDir dist --clean=false",
     "preview": "vite preview",
     "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "tailwindcss": "^4.1.0",
     "tsup": "^8.3.5",
     "typescript": "^5.8.2",
     "vite": "^6.2.0"
