@@ -20,8 +20,17 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           issue-message: |
-            Thanks for opening your first issue in **@bdev-npm/gitignore-gen**!
-            We will review it as soon as possible.
+            Hey! 👋 Glad you stopped by **@bdev-npm/gitignore-gen**.
+
+            You just opened your first issue here — we take real feedback seriously (whether it's a bug, a missing stack, or a new language idea).
+            I'll give this a look soon and get back to you. In the meantime, coffee's on the house. ☕
           pr-message: |
-            Thanks for your first pull request to **@bdev-npm/gitignore-gen**!
-            Please make sure `pnpm build` passes before review.
+            Whoa — a first PR! 🚀 Welcome to **@bdev-npm/gitignore-gen**.
+
+            Thanks for rolling up your sleeves and shipping code instead of just opening a ticket.
+            Before we merge, let's make sure:
+            - `pnpm build` passes with zero drama ✅
+            - Your commits follow Conventional Commits + Gitmojis ✨
+            - Nothing sneaky breaks the CLI or the web UI
+
+            CI is checking things out right now. I'll review it shortly! 🙌
